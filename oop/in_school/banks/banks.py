@@ -42,6 +42,12 @@ class BankAccount:
     def _valid_bardasht(self, mablagh):
         return self._mojoodi >= mablagh and self.blocked == False
 
+    def __str__(self):
+        return self.name
+
+    def __add__(self, other):
+        return self._mojoodi + other._mojoodi
+
 
 class BlueBank(BankAccount):
     def __init__(
@@ -51,7 +57,7 @@ class BlueBank(BankAccount):
         blocked=False,
         reporter: Reporter = SMSReporter(),
     ):
-        super().__init__(name, mojoodi, blocked)
+        super().__init__(name, mojoodi, blocked, reporter)
         self.bank_name = "Blue"
 
 
@@ -63,5 +69,5 @@ class MeliBank(BankAccount):
         blocked=False,
         reporter: Reporter = SMSReporter(),
     ):
-        super().__init__(name, mojoodi, blocked)
+        super().__init__(name, mojoodi, blocked, reporter)
         self.bank_name = "Meli"

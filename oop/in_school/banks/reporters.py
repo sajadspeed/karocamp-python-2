@@ -1,6 +1,15 @@
-class Reporter:
+from abc import ABC, abstractmethod
+
+
+class Reporter(ABC):
+    @abstractmethod
     def send(self, message: str):
         pass
+
+
+class WhatsAppReporter(Reporter):
+    def send(self, message: str):
+        print(f"Wahtlskdjf: [{message}]")
 
 
 class SMSReporter(Reporter):
