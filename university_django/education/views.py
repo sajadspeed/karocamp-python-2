@@ -33,8 +33,10 @@ def get_student(request):
 
     response = "<ul>"
 
-    # for student in students:
-    #     response += f"<li>{student.name} | <a href='http://127.0.0.1:8000/education/students/delete/?id={student.id}'>Delete</a></li>"
+    for student in students:
+        response += f"<li>{student.name} | <a href='http://127.0.0.1:8000/education/students/delete/?id={student.id}'>Delete</a></li>"
+
+    print("*** After For ***")
 
     response += "</ul>"
 
